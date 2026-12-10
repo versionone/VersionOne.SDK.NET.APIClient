@@ -1,107 +1,25 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{81907CE9-E551-4661-A3B9-5A06D86A9648}</ProjectGuid>
     <OutputType>Exe</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Examples</RootNamespace>
+    <TargetFrameworks>net471;net11.0</TargetFrameworks>
     <AssemblyName>Examples</AssemblyName>
-    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
-    <TargetFrameworkProfile />
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup>
+    <RootNamespace>Examples</RootNamespace>
     <StartupObject>Program</StartupObject>
+    <Configurations>Debug;Release;ReleaseWithDebug</Configurations>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <IsPackable>false</IsPackable>
   </PropertyGroup>
-  <ItemGroup>
-    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
-      <HintPath>..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
-    </Reference>
-    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
-      <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Web" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
+
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
-    <Reference Include="System.Xml" />
+    <Reference Include="System.Web" />
   </ItemGroup>
+
   <ItemGroup>
-    <Compile Include="Create\Create_Epic_with_Subs_and_Children_via_IAssetBase.cs" />
-    <Compile Include="Create\Create_Epic_with_Subs_and_Children_via_IDictionary.cs" />
-    <Compile Include="Create\Create_Epic_with_Subs_and_Children_via_POCOs.cs" />
-    <Compile Include="Create\Create_Epic_with_Subs_and_Children_via_Tuples_approach_1.cs" />
-    <Compile Include="Create\Create_Epic_with_Subs_and_Children_via_Tuples_approach_2.cs" />
-    <Compile Include="Create\Create_Multiple_Assets_via_array_of_Tuples.cs" />
-    <Compile Include="Create\Create_Story_with_Scalars_via_Asset_class_instance.cs" />
-    <Compile Include="Create\Create_Story_with_scalars_via_POCO.cs" />
-    <Compile Include="ExecuteOperation\Execute_Operation_on_multiple_Stories_within_a_Scope.cs" />
-    <Compile Include="Program.cs" />
-    <Compile Include="Legacy\QueryPublicationForPayloadGuidAttribute.cs" />
-    <Compile Include="Query\Query_Epics_with_Subs_and_Children.cs" />
-    <Compile Include="Query\Query_newly_created_Story_by_OID.cs" />
-    <Compile Include="Query\Query_Relationship_attributes_on_Scope.cs" />
-    <Compile Include="Query\Query_Stories_within_a_Scope.cs" />
-    <Compile Include="Query\Query_Story_by_Name.cs" />
-    <Compile Include="Query\Query_Story_by_Name_legacy.cs" />
-    <Compile Include="Query\Query_Story_by_Number.cs" />
-    <Compile Include="Query\Query_Story_by_Number_legacy.cs" />
-    <Compile Include="Legacy\TaggedWith.cs" />
-    <Compile Include="Update\Update_multiple_newly_created_Stories_within_a_Scope.cs" />
-    <Compile Include="Update\Update_scalar_attribute_on_newly_created_Story_via_POCO.cs" />
+    <ProjectReference Include="..\APIClient\VersionOne.SDK.APIClient.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\APIClient\VersionOne.SDK.APIClient.csproj">
-      <Project>{B5062999-ADF0-4F51-A0D2-449C9A344804}</Project>
-      <Name>VersionOne.SDK.APIClient</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="app.config">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="packages.config" />
-    <None Include="README.md" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Properties\" />
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
+
 </Project>
