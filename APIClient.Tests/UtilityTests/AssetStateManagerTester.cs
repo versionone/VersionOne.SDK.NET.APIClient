@@ -42,7 +42,7 @@ namespace VersionOne.SDK.APIClient.Tests.UtilityTests
         public void NonExistantEnumValueTest()
         {
             var state = AssetStateManager.GetAssetStateFromString("1");
-            Assert.AreEqual(1, state);
+            Assert.AreEqual((AssetState)1, state);
         }
     }
 }

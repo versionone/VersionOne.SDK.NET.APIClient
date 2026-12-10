@@ -33,65 +33,34 @@ _Do this if you want to contribute code to the project._
 
 ## How to build the library from source
 
-_Once you have the code, you want to build it, right? Not so fast. First, enable NuGet package restore support in the solution:_
+The library targets .NET Framework 4.7.1, .NET Standard 2.0 and .NET 11. Building every target needs the
+[.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) (included with Visual Studio 2026); it builds the
+.NET Framework target on any operating system, from NuGet reference assemblies.
 
-1. Open the `VersionOne.SDK.NET.APIClient.sln` solution in Visual Studio.
-2. Right click on the solution node and click `Enable NuGet Package Restore`.
-3. From the program menu, click `Tools > Library Package Manager > Package Manager Console`
-4. From the Package Manager Console, you should see the message `Some NuGet packages are missing from this solution. Click to restore.` Click the `Restore` button next to it. _If you don't see this message_, then simply try to build the tests project. The output should contain messages like:
+    dotnet build APIClient -c Release
 
-Like this:
+Packages are restored automatically on build. To produce the NuGet package, pass the release version:
 
-    Successfully installed 'NUnit 2.6.1'.
-    Successfully installed 'NUnit.Runners 2.6.1'.
-    
-## How to upgrade NuGet packages to their latest versions
+    dotnet pack APIClient -c Release -p:Version=X.Y.Z
 
-NuGet can also update the installed packages to the most recent compatible versions. The APIClient does not depend on external packages, but the tests project depends upon NUnit.
+## How to upgrade NuGet packages
 
-To check for and install updated packages:
-
-1. From the program menu, click `Tools > Library Package Manager > Package Manager Console`
-2. From the `Default Project` list, select `VersionOne.SDK.APIClient.Tests`
-2. From the Package Manager Console, type: `Update-Package`
-
-If no packages updates are available, you should see output like:
-
-    Applying constraint 'NUnit.Runners (≥ 2.6 && < 2.7)' defined in packages.config.
-    No updates available for 'NUnit.Runners' in project 'VersionOne.SDK.APIClient.Tests'.
-    Applying constraint 'NUnit (≥ 2.6 && < 2.7)' defined in packages.config.
-    No updates available for 'NUnit' in project 'VersionOne.SDK.APIClient.Tests'.
-
-If package updates are available, you'll messages showing how NuGet upgraded the project and packages.
+Dependencies are `PackageReference` items in each project file. Change them with the `dotnet` CLI, for example
+`dotnet add APIClient package Newtonsoft.Json --version 13.0.3`, and list outdated or vulnerable ones with
+`dotnet list package --outdated` or `dotnet list package --vulnerable`.
 
 ## How to run the unit tests
 
-VersionOne.SDK.APIClient.Tests run without a VersionOne installation. In order to ease execution of the unit tests, the project file has a reference to: `$(SolutionDir)\packages\NUnit.Runners.<version>\tools\nunit.exe`
+VersionOne.SDK.APIClient.Tests run without a VersionOne installation, on .NET 11 on any operating system and on
+.NET Framework 4.7.1 on Windows:
 
-1. Build the VersionOne.SDK.APIClient.Tests project.
-2. Right-click on the VersionOne.SDK.APIClient.Tests project and select `Debug > Start new instance` or `Debug > Step Into new instance`
+    dotnet test APIClient.Tests -f net11.0
+    dotnet test APIClient.Tests -f net471
 
-### Notes on running the unit tests from Visual Studio for debugging
+They also run from Visual Studio's Test Explorer.
 
-Only do this if you are testing specific methods and do not wish to re-run the entire suite like you can do above.
-
-In order to ease execution of the unit tests, the VersionOne.SDK.APIClient.Tests project file has a reference to: `$(SolutionDir)\packages\NUnit.Runners.<version>\tools\nunit.exe`
-
-_Note: If the NUnit runner version changes, you'll need to modify that path slightly._
-
-1. Build the VersionOne.SDK.ObjectModel.Tests project.
-2. Right-click on the VersionOne.SDK.ObjectModel.Tests project and select 
-   `Debug > Start new instance` or `Debug > Step Into new instance`
-
-By default Visual Studio's debugger will not stop on breakpoints when executing the tests in the external NUnit tool. To enable breakpoints, modify the `packages\NUnit.Runners.<verion>\tools\nunit.exe.config` file under `startup > supportedRuntime` as follows:
-
-    <startup useLegacyV2RuntimeActivationPolicy="true">
-        <!-- Comment out the next line to force use of .NET 4.0 -->
-        <!-- <supportedRuntime version="v2.0.50727" /> -->
-        <supportedRuntime version="v4.0.30319" />
-    </startup>
-
-This forces the NUnit runner to execute under .NET 4.0, and allows Visual Studio to thus load the debug symbols. Otherwise, NUnit executes under 2.0, but spawns a separate process to execute the tests under version 4.0.
+The integration, legacy integration and documentation test projects need a VersionOne instance and still target
+.NET Framework 4.7.1 only.
 
 ## Getting Help
 While we strive to make the SDK as easy to use as possible, you may still occasionally need some help, and there are a few different ways you can get it:  

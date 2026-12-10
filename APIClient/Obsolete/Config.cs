@@ -24,10 +24,10 @@ namespace VersionOne.SDK.APIClient
             {
                 bool res;
                 bool.TryParse(V1ConfigurationManager.GetValue(Settings.Debug, "False"), out res);
-                if (res && !Debug.Listeners.Contains(Listener))
-                    Debug.Listeners.Add(Listener);
-                else if (!res && Debug.Listeners.Contains(Listener))
-                    Debug.Listeners.Remove(Listener);
+                if (res && !Trace.Listeners.Contains(Listener))
+                    Trace.Listeners.Add(Listener);
+                else if (!res && Trace.Listeners.Contains(Listener))
+                    Trace.Listeners.Remove(Listener);
                 return res;
             }
         }

@@ -1,343 +1,65 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
-    <ProjectType>Local</ProjectType>
-    <ProductVersion>9.0.30729</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{B5062999-ADF0-4F51-A0D2-449C9A344804}</ProjectGuid>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ApplicationIcon>
-    </ApplicationIcon>
-    <AssemblyKeyContainerName>
-    </AssemblyKeyContainerName>
+    <TargetFrameworks>net471;netstandard2.0;net11.0</TargetFrameworks>
     <AssemblyName>VersionOne.SDK.APIClient</AssemblyName>
-    <AssemblyOriginatorKeyFile>
-    </AssemblyOriginatorKeyFile>
-    <DefaultClientScript>JScript</DefaultClientScript>
-    <DefaultHTMLPageLayout>Grid</DefaultHTMLPageLayout>
-    <DefaultTargetSchema>IE50</DefaultTargetSchema>
-    <DelaySign>false</DelaySign>
-    <OutputType>Library</OutputType>
     <RootNamespace>VersionOne.SDK.APIClient</RootNamespace>
-    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
-    <StartupObject>
-    </StartupObject>
-    <FileUpgradeFlags>
-    </FileUpgradeFlags>
-    <UpgradeBackupLocation>
-    </UpgradeBackupLocation>
-    <SignAssembly>false</SignAssembly>
-    <OldToolsVersion>3.5</OldToolsVersion>
-    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
-    <TargetFrameworkProfile />
-    <PublishUrl>http://localhost/VersionOne.SDK.APIClient/</PublishUrl>
-    <Install>true</Install>
-    <InstallFrom>Web</InstallFrom>
-    <UpdateEnabled>true</UpdateEnabled>
-    <UpdateMode>Foreground</UpdateMode>
-    <UpdateInterval>7</UpdateInterval>
-    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
-    <UpdatePeriodically>false</UpdatePeriodically>
-    <UpdateRequired>false</UpdateRequired>
-    <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>true</IsWebBootstrapper>
-    <UseApplicationTrust>false</UseApplicationTrust>
-    <BootstrapperEnabled>true</BootstrapperEnabled>
-    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
-    <RestorePackages>true</RestorePackages>
     <LangVersion>default</LangVersion>
+    <Configurations>Debug;Release;ReleaseWithDebug</Configurations>
+    <!-- build.sh writes Properties/AssemblyInfo.cs with the release version. -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <OutputPath>bin\Debug\</OutputPath>
-    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
-    <BaseAddress>285212672</BaseAddress>
-    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
-    <ConfigurationOverrideFile>
-    </ConfigurationOverrideFile>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <DocumentationFile>bin\Debug\VersionOne.SDK.APIClient.XML</DocumentationFile>
-    <DebugSymbols>true</DebugSymbols>
-    <FileAlignment>4096</FileAlignment>
-    <NoStdLib>false</NoStdLib>
-    <NoWarn>
-    </NoWarn>
-    <Optimize>false</Optimize>
-    <RegisterForComInterop>false</RegisterForComInterop>
-    <RemoveIntegerChecks>false</RemoveIntegerChecks>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-    <WarningLevel>4</WarningLevel>
-    <DebugType>full</DebugType>
-    <ErrorReport>prompt</ErrorReport>
-    <Prefer32Bit>false</Prefer32Bit>
-    <LangVersion>default</LangVersion>
+
+  <!-- NuGet package; pass the release version at pack time: dotnet pack -c Release -p:Version=X.Y.Z -->
+  <PropertyGroup>
+    <PackageId>VersionOne.SDK.APIClient</PackageId>
+    <Title>VersionOne SDK API Client</Title>
+    <Authors>VersionOne, Inc.</Authors>
+    <Description>Provides coarse-grained access to VersionOne Asset objects via the REST-based HTTP API for building custom applications against the VersionOne platform.</Description>
+    <PackageTags>V1 VersionOne API SDK apiclient agile</PackageTags>
+    <PackageProjectUrl>https://github.com/versionone/VersionOne.SDK.NET.APIClient/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/versionone/VersionOne.SDK.NET.APIClient.git</RepositoryUrl>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageIcon>product_icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <OutputPath>bin\Release\</OutputPath>
-    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
-    <BaseAddress>285212672</BaseAddress>
-    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
-    <ConfigurationOverrideFile>
-    </ConfigurationOverrideFile>
-    <DefineConstants>TRACE</DefineConstants>
-    <DocumentationFile>
-    </DocumentationFile>
-    <DebugSymbols>true</DebugSymbols>
-    <FileAlignment>4096</FileAlignment>
-    <NoStdLib>false</NoStdLib>
-    <NoWarn>
-    </NoWarn>
-    <Optimize>true</Optimize>
-    <RegisterForComInterop>false</RegisterForComInterop>
-    <RemoveIntegerChecks>false</RemoveIntegerChecks>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-    <WarningLevel>4</WarningLevel>
-    <DebugType>full</DebugType>
-    <ErrorReport>prompt</ErrorReport>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'ReleaseWithDebug|AnyCPU' ">
-    <OutputPath>bin\Release\</OutputPath>
-    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
-    <BaseAddress>285212672</BaseAddress>
-    <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
-    <ConfigurationOverrideFile>
-    </ConfigurationOverrideFile>
-    <DefineConstants>TRACE</DefineConstants>
-    <DocumentationFile>
-    </DocumentationFile>
-    <DebugSymbols>false</DebugSymbols>
-    <FileAlignment>4096</FileAlignment>
-    <NoStdLib>false</NoStdLib>
-    <NoWarn>
-    </NoWarn>
-    <Optimize>true</Optimize>
-    <RegisterForComInterop>false</RegisterForComInterop>
-    <RemoveIntegerChecks>false</RemoveIntegerChecks>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-    <WarningLevel>4</WarningLevel>
-    <DebugType>none</DebugType>
-    <ErrorReport>prompt</ErrorReport>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
-      <HintPath>..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
-    </Reference>
+    <None Include="..\LICENSE.md;..\product_icon.png;..\README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Global.cs was never part of the build. -->
+    <Compile Remove="Global.cs" />
+    <None Remove="MimeTypes.config" />
+    <EmbeddedResource Include="MimeTypes.config" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="log4net" Version="2.0.10" />
+    <PackageReference Include="Newtonsoft.Json" Version="12.0.2" />
+    <PackageReference Include="RestSharp" Version="106.6.10" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
-      <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="System">
-      <Name>System</Name>
-    </Reference>
-    <Reference Include="System.configuration" />
-    <Reference Include="System.Data">
-      <Name>System.Data</Name>
-    </Reference>
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Web" />
-    <Reference Include="System.Xml">
-      <Name>System.XML</Name>
-    </Reference>
-    <Reference Include="System.Xml.Linq" />
   </ItemGroup>
-  <ItemGroup>
-    <Compile Include="Model\Aggregate.cs" />
-    <Compile Include="Model\Asset\AssetStateManager.cs" />
-    <Compile Include="Obsolete\Attachments.cs" />
-    <Compile Include="Model\Asset\Attribute\Attribute.cs" />
-    <Compile Include="Model\Asset\Attribute\AttributeType.cs" />
-    <Compile Include="Obsolete\Config.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Connector\V1Connector.cs" />
-    <Compile Include="Query\Builders\HierarchicalPartBuilder.cs" />
-    <Compile Include="Query\Builders\NeedTotalBuilder.cs" />
-    <Compile Include="Services\Services.cs" />
-    <Compile Include="Query\Builders\QueryURLBuilder.cs" />
-    <Compile Include="Obsolete\V1CredsAPIConnector.cs" />
-    <Compile Include="Obsolete\VersionOneAPIConnector.cs" />
-    <Compile Include="Services\IServices.cs" />
-    <Compile Include="Services\XmlApiWriterConstants.cs" />
-    <Compile Include="Utils\DB.cs" />
-    <Compile Include="Obsolete\V1ConfigurationManager.cs" />
-    <Compile Include="Obsolete\Connectors.cs" />
-    <Compile Include="Obsolete\Credentials.cs" />
-    <Compile Include="Obsolete\EnvironmentContext.cs" />
-    <Compile Include="Obsolete\ModelsAndServices.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Model\Asset\Asset.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Model\Asset\AssetList.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Model\Asset\AssetType.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Model\Asset\Attribute\MultiValueAttribute.cs" />
-    <Compile Include="Query\IValueProvider.cs" />
-    <Compile Include="Query\ValueProvider.cs" />
-    <Compile Include="Query\ValueStringizer.cs" />
-    <Compile Include="Model\Asset\Attribute\SingleValueAttribute.cs" />
-    <Compile Include="Obsolete\Urls.cs" />
-    <Compile Include="Services\XmlApiWriter.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Model\Asset\Attribute\AttributeDefinition.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Query\AttributeSelection.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Model\Asset\Attribute\Duration.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Exceptions.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\HashCode.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Obsolete\IAPIConnector.cs" />
-    <Compile Include="Model\Interfaces\IAssetType.cs" />
-    <Compile Include="Obsolete\IAttachments.cs" />
-    <Compile Include="Model\Interfaces\IAttributeDefinition.cs" />
-    <Compile Include="MetaModel\IMetaModel.cs" />
-    <Compile Include="Obsolete\ILocalizer.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Model\Interfaces\IOperation.cs" />
-    <Compile Include="Configuration\IV1Configuration.cs" />
-    <Compile Include="Obsolete\Localizer.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="MetaModel\MetaModel.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="MimeType.cs" />
-    <Compile Include="Model\Oid.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Model\Asset\Operation.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Query\OrderBy.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Query\Paging.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Connector\ProxyProvider.cs" />
-    <Compile Include="Query\Builders\AsOfBuilder.cs" />
-    <Compile Include="Query\Builders\BuildResult.cs" />
-    <Compile Include="Query\Builders\CompositeBuilder.cs" />
-    <Compile Include="Query\Builders\FindBuilder.cs" />
-    <Compile Include="Query\Builders\IQueryBuilder.cs" />
-    <Compile Include="Query\Builders\PagingBuilder.cs" />
-    <Compile Include="Query\Builders\QueryBuilder.cs" />
-    <Compile Include="Query\AndFilterTerm.cs" />
-    <Compile Include="Query\Builders\SelectionBuilder.cs" />
-    <Compile Include="Query\Builders\SortBuilder.cs" />
-    <Compile Include="Query\Builders\WhereBuilder.cs" />
-    <Compile Include="Query\Builders\WithVariablesBuilder.cs" />
-    <Compile Include="Query\FilterTerm.cs" />
-    <Compile Include="Query\GroupFilterTerm.cs" />
-    <Compile Include="Query\IFilterTerm.cs" />
-    <Compile Include="Query\NoOpTerm.cs" />
-    <Compile Include="Query\OrFilterTerm.cs" />
-    <Compile Include="Query\Query.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Query\QueryFind.cs" />
-    <Compile Include="Query\QueryResult.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Query\QueryVariable.cs" />
-    <Compile Include="Query\TokenTerm.cs" />
-    <Compile Include="Model\Asset\Attribute\Rank.cs" />
-    <Compile Include="RequiredFieldValidator.cs" />
-    <Compile Include="Utils\TextBuilder.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Model\Pair.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Obsolete\V1APIConnector.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Obsolete\V1Central.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Configuration\V1Configuration.cs" />
-    <Compile Include="Obsolete\V1ConnectionValidator.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="vNext\Client\Assets\AcccessTokenAuthenticator.cs" />
-    <Compile Include="vNext\Client\Assets\AndTerm.cs" />
-    <Compile Include="vNext\Client\Assets\AnyCriterion.cs" />
-    <Compile Include="vNext\Client\Assets\AssetApiPayloadBuilder.cs" />
-    <Compile Include="vNext\Client\Assets\AssetBase.cs" />
-    <Compile Include="vNext\Client\Assets\AssetClient.cs" />
-    <Compile Include="vNext\Client\Assets\ClientUtilities.cs" />
-    <Compile Include="vNext\Client\Assets\ComparisonFunctions.cs" />
-    <Compile Include="vNext\Client\Assets\ComparisonOperator.cs" />
-    <Compile Include="vNext\Client\Assets\ComparisonOperatorConstants.cs" />
-    <Compile Include="vNext\Client\Assets\CompoundCriterion.cs" />
-    <Compile Include="vNext\Client\Assets\Criterion.cs" />
-    <Compile Include="vNext\Client\Assets\ExecuteOperationApiBuilder.cs" />
-    <Compile Include="vNext\Client\Assets\FluentQueryBuilder.cs" />
-    <Compile Include="vNext\Client\Assets\IAssetBase.cs" />
-    <Compile Include="vNext\Client\Assets\IFluentQueryBuilder.cs" />
-    <Compile Include="vNext\Client\Assets\Mapped.cs" />
-    <Compile Include="vNext\Client\Assets\OrTerm.cs" />
-    <Compile Include="vNext\Client\Assets\QueryApiQueryBuilder.cs" />
-    <Compile Include="vNext\Client\Assets\QuerySpec.cs" />
-    <Compile Include="vNext\Client\Assets\RestApiPayloadBuilder.cs" />
-    <Compile Include="vNext\Client\Assets\Term.cs" />
-    <Compile Include="vNext\Client\Assets\UpdateApiBuilder.cs" />
-    <None Include="App.config" />
-    <EmbeddedResource Include="MimeTypes.config" />
-    <None Include="packages.config" />
-    <None Include="VersionOne.SDK.APIClient.nuspec" />
+
+  <ItemGroup Condition="'$(TargetFrameworkIdentifier)' != '.NETFramework'">
+    <!-- App.config settings and the MimeTypes section (System.Configuration). -->
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.1" />
   </ItemGroup>
-  <ItemGroup>
-    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
-      <Visible>False</Visible>
-      <ProductName>Windows Installer 3.1</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageReference Include="Microsoft.Win32.Registry" Version="5.0.0" />
   </ItemGroup>
-  <ItemGroup />
-  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <PreBuildEvent>
-    </PreBuildEvent>
-    <PostBuildEvent>rem copy $(ProjectDir)app.config $(TargetPath).config</PostBuildEvent>
-  </PropertyGroup>
-  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
-  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
-    <PropertyGroup>
-      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
-    </PropertyGroup>
-    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
-  </Target>
+
 </Project>

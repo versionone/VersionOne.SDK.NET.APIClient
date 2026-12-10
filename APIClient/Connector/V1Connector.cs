@@ -243,7 +243,13 @@ namespace VersionOne.SDK.APIClient
             if (!response.IsSuccessStatusCode)
             {
                 var statusCode = Convert.ToInt32(response.StatusCode);
-                var message = string.Format("The remote server returned an error: ({0}) {1}.", statusCode, HttpWorkerRequest.GetStatusDescription(statusCode));
+                #if NETFRAMEWORK
+                var statusDescription = HttpWorkerRequest.GetStatusDescription(statusCode);
+#else
+                // System.Web is .NET Framework only; ReasonPhrase falls back to the standard description.
+                var statusDescription = response.ReasonPhrase;
+#endif
+                var message = string.Format("The remote server returned an error: ({0}) {1}.", statusCode, statusDescription);
                 APIException innerException = null;
                 var apiMessage = GetErrorMessageFromResponse(response);
                 if (!string.IsNullOrWhiteSpace(apiMessage))

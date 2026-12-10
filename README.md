@@ -8,11 +8,13 @@ The .NET SDK is open source and is licensed under a modified BSD license, which 
 
 ## System Requirements
 
-* .NET Framework 4.7.1
+* .NET Framework 4.7.1 or later
+* .NET 11
+* Any other platform that implements .NET Standard 2.0, such as .NET 8 or .NET 10
 
 ## Supported IDEs for Development
 
-* Visual Studio 2019
+* Visual Studio 2026, or the .NET 11 SDK on any platform
 
 ## Adding the .NET SDK to your Project
 
