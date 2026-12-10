@@ -134,6 +134,24 @@ namespace VersionOne.Assets
 			applyOids(oids, _wrapped);
 		}
 
+		// Every object in the payload that names an AssetType is a create command: the root asset and any nested ones.
+		internal int CountAssetsToCreate()
+		{
+			int count(JToken token)
+			{
+				switch (token)
+				{
+					case JObject obj:
+						return (obj["AssetType"] != null ? 1 : 0) + obj.Properties().Sum(prop => count(prop.Value));
+					case JArray array:
+						return array.Sum(count);
+					default:
+						return 0;
+				}
+			}
+			return count(_wrapped as JToken);
+		}
+
 		private IEnumerable<JObject> GetObjects(JObject root)
 		{
 			var objs = new List<JObject>();

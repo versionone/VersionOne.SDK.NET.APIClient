@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json.Linq;
 
 namespace VersionOne.SDK.APIClient
 {
@@ -37,6 +40,40 @@ namespace VersionOne.SDK.APIClient
         public APIException(string message, string token, Exception inner) : this(message + ": " + token, inner) { }
         public APIException(string message) : base(message, null) { }
         public APIException(string message, Exception inner) : base(message, inner) { }
+    }
+
+    /// <summary>
+    /// Thrown when the asset API creates fewer assets than a create request asked for.
+    /// The message carries the API's own failure messages; <see cref="CommandFailures"/>
+    /// holds the failed commands as the API returned them, which can be corrected and resubmitted.
+    /// </summary>
+    public class AssetCreationException : APIException
+    {
+        public int RequestedCount { get; }
+        public IReadOnlyList<string> CreatedOidTokens { get; }
+        public IReadOnlyList<string> FailureMessages { get; }
+        public JToken CommandFailures { get; }
+
+        public AssetCreationException(int requestedCount, IEnumerable<string> createdOidTokens, IEnumerable<string> failureMessages, JToken commandFailures)
+            : this(requestedCount, createdOidTokens?.ToList() ?? new List<string>(), failureMessages?.ToList() ?? new List<string>(), commandFailures) { }
+
+        private AssetCreationException(int requestedCount, List<string> createdOidTokens, List<string> failureMessages, JToken commandFailures)
+            : base(BuildMessage(requestedCount, createdOidTokens, failureMessages))
+        {
+            RequestedCount = requestedCount;
+            CreatedOidTokens = createdOidTokens.AsReadOnly();
+            FailureMessages = failureMessages.AsReadOnly();
+            CommandFailures = commandFailures;
+        }
+
+        private static string BuildMessage(int requestedCount, List<string> createdOidTokens, List<string> failureMessages)
+        {
+            var summary = $"The asset API created {createdOidTokens.Count} of {requestedCount} requested asset(s)";
+            if (createdOidTokens.Count > 0) summary += $" ({string.Join(", ", createdOidTokens)})";
+            return failureMessages.Count > 0
+                ? $"{summary}: {string.Join("; ", failureMessages)}"
+                : $"{summary}, and the response reported no command failures.";
+        }
     }
 
     public class SecurityException : V1Exception

@@ -3,6 +3,7 @@ using RestSharp;
 using RestSharp.Validation;
 using RestSharp.Authenticators;
 using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json.Linq;
 using VersionOne.SDK.APIClient;
 
@@ -81,9 +82,17 @@ namespace VersionOne.Assets
 		private IAsset PostAsset(dynamic payload)
 		{
 			//var req = new RestRequest(string.Empty, Method.POST);
-			var obj = DoPost(payload.ToString());
+			JObject result = DoPost(payload.ToString());
 			var asset = new Asset(payload, true);
-			asset.ApplyOids(obj.assetsCreated.oidTokens.Values<string>());
+			var createdOidTokens = (result.SelectToken("assetsCreated.oidTokens") as JArray)?.Values<string>().ToList() ?? new List<string>();
+			var requestedCount = asset.CountAssetsToCreate();
+			if (createdOidTokens.Count < requestedCount)
+			{
+				var commandFailures = result["commandFailures"];
+				var failureMessages = commandFailures?.SelectTokens("commands[*].error.message").Select(message => message.ToString()) ?? Enumerable.Empty<string>();
+				throw new AssetCreationException(requestedCount, createdOidTokens, failureMessages, commandFailures);
+			}
+			asset.ApplyOids(createdOidTokens);
 			return asset;
 		}
 
