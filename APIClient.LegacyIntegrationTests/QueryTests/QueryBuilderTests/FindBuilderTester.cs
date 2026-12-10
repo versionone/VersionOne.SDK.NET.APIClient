@@ -1,5 +1,5 @@
-﻿using System.Configuration;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using VersionOne.SDK.MSTestExtensions;
 
 namespace VersionOne.SDK.APIClient.IntegrationTests.QueryTests.QueryBuilderTests
 {
@@ -13,7 +13,7 @@ namespace VersionOne.SDK.APIClient.IntegrationTests.QueryTests.QueryBuilderTests
         public void TestFixtureSetup()
         {
             _target = new FindBuilder();
-            string metaUrl = ConfigurationManager.AppSettings["V1Url"] + "meta.v1/";
+            string metaUrl = TestSettings.V1Url + "meta.v1/";
             var metaConnector = new VersionOneAPIConnector(metaUrl);
             _metaModel = new MetaModel(metaConnector);
         }

@@ -1,7 +1,7 @@
 ﻿using System;
-using System.Configuration;
 using System.Net;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using VersionOne.SDK.MSTestExtensions;
 
 namespace VersionOne.SDK.APIClient.DocumentationTests
 {
@@ -17,9 +17,9 @@ namespace VersionOne.SDK.APIClient.DocumentationTests
         [TestInitialize]
         public void Setup()
         {
-            _username = ConfigurationManager.AppSettings["V1UserName"];
-            _password = ConfigurationManager.AppSettings["V1Password"];
-            _prefix = ConfigurationManager.AppSettings["V1Url"];
+            _username = TestSettings.V1UserName;
+            _password = TestSettings.V1Password;
+            _prefix = TestSettings.V1Url;
         }
 
 

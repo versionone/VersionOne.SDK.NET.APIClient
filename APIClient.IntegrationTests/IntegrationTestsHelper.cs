@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Configuration;
+using VersionOne.SDK.MSTestExtensions;
 
 namespace VersionOne.SDK.APIClient.IntegrationTests
 {
@@ -22,17 +22,17 @@ namespace VersionOne.SDK.APIClient.IntegrationTests
             V1Connector connector;
             if (useOAuthEndpoints)
             {
-                connector = V1Connector.WithInstanceUrl(ConfigurationManager.AppSettings.Get("V1Url"))
+                connector = V1Connector.WithInstanceUrl(TestSettings.V1Url)
                     .WithUserAgentHeader("IntegrationTests", "1.0")
-                    .WithAccessToken(ConfigurationManager.AppSettings.Get("V1AccessToken"))
+                    .WithAccessToken(TestSettings.V1AccessToken)
                     .UseOAuthEndpoints()
                     .Build();
             }
             else
             {
-                connector = V1Connector.WithInstanceUrl(ConfigurationManager.AppSettings.Get("V1Url"))
+                connector = V1Connector.WithInstanceUrl(TestSettings.V1Url)
                     .WithUserAgentHeader("IntegrationTests", "1.0")
-                    .WithAccessToken(ConfigurationManager.AppSettings.Get("V1AccessToken"))
+                    .WithAccessToken(TestSettings.V1AccessToken)
                     .Build();
             }
             var services = new Services(connector);

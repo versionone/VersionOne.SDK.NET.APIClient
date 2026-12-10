@@ -12,8 +12,6 @@
 
   <ItemGroup>
     <EmbeddedResource Include="TestData.xml" />
-    <!-- MSTestExtensions stays on the Visual Studio MSTest v1 that the integration test projects use. -->
-    <Compile Include="..\MSTestExtensions\ExpectedExceptionAndMessage.cs" Link="ExpectedExceptionAndMessage.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -31,13 +29,9 @@
     <Reference Include="System.Configuration" />
   </ItemGroup>
 
-  <!-- The .NET test host reads its own config file, not the test assembly's: give it App.config. -->
-  <Target Name="CopyAppConfigForTestHost" AfterTargets="Build" Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp'">
-    <Copy SourceFiles="App.config" DestinationFiles="$(OutDir)testhost.dll.config" SkipUnchangedFiles="true" />
-  </Target>
-
   <ItemGroup>
     <ProjectReference Include="..\APIClient\VersionOne.SDK.APIClient.csproj" />
+    <ProjectReference Include="..\MSTestExtensions\VersionOne.SDK.MSTestExtensions.csproj" />
   </ItemGroup>
 
 </Project>

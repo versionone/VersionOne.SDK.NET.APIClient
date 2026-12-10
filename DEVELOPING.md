@@ -59,8 +59,19 @@ VersionOne.SDK.APIClient.Tests run without a VersionOne installation, on .NET 11
 
 They also run from Visual Studio's Test Explorer.
 
-The integration, legacy integration and documentation test projects need a VersionOne instance and still target
-.NET Framework 4.7.1 only.
+## How to run the integration tests
+
+The integration, legacy integration and documentation test projects run against a live instance and create and change
+data there, so point them at a test instance, never production. They target .NET 11 and .NET Framework 4.7.1 like the
+unit tests.
+
+The `V1_URL` and `V1_ACCESS_TOKEN` environment variables set the instance and access token; without them, the tests use
+`V1Url` and `V1AccessToken` from each project's `App.config`, which point at the shared `v1sdktesting` instance.
+Username and password, and everything the obsolete `EnvironmentContext` API reads, come from `App.config` only.
+
+    dotnet test APIClient.IntegrationTests -f net11.0
+    dotnet test APIClient.LegacyIntegrationTests -f net11.0
+    dotnet test APIClient.DocumentationTests -f net11.0
 
 ## Getting Help
 While we strive to make the SDK as easy to use as possible, you may still occasionally need some help, and there are a few different ways you can get it:  
