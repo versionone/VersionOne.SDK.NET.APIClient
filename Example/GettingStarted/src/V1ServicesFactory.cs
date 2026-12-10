@@ -4,27 +4,20 @@ namespace GettingStarted
 {
     public class V1ServicesFactory
     {
-        private IMetaModel _metaModel;        
+        private IMetaModel _metaModel;
 
-        public IServices CreateServices(string baseUrl, string userName, string password, bool integratedAuth = false)
+        public IServices CreateServices(string baseUrl, string accessToken)
         {
-            var dataConnector = new V1APIConnector(baseUrl + "/rest-1.v1/", userName, password, integratedAuth);
-            var metaConnector = new V1APIConnector(baseUrl + "/meta.v1/");
-            _metaModel = new MetaModel(metaConnector);
-            var services = new Services(_metaModel, dataConnector);
+            var connector = V1Connector
+                .WithInstanceUrl(baseUrl)
+                .WithUserAgentHeader("GettingStarted", "1.0")
+                .WithAccessToken(accessToken)
+                .Build();
+            var services = new Services(connector);
+            _metaModel = services.Meta;
 
             return services;
         }
-
-		public IServices CreateServices(string baseUrl, OAuth2Client.IStorage storage)
-		{
-			var dataConnector = new V1OAuth2APIConnector(baseUrl + "/rest-1.oauth.v1/", storage);
-			var metaConnector = new V1OAuth2APIConnector(baseUrl + "/meta.v1/", storage);
-			_metaModel = new MetaModel(metaConnector);
-			var services = new Services(_metaModel, dataConnector);
-
-			return services;
-		}
 
         public IMetaModel GetMetaModel()
         {

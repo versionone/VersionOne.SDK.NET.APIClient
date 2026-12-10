@@ -3,23 +3,15 @@ using System.Collections.Generic;
 using System.Linq;
 using VersionOne.SDK.APIClient;
 using ApiVNext;
-using MoreLinq;
 
 namespace GettingStarted
 {
     public class Program
     {
-        // Modify to point to your application URL:
+        // Set your instance URL and an access token here, or in the V1_URL and V1_ACCESS_TOKEN environment variables.
+        // To create an access token, see https://docs.digital.ai/agility-api/
         private const string BaseUrl = "http://localhost/VersionOne.Web";
-
-        // If you want to use the standard username and password credentials, set your credentials here:
-        private const string UserName = "admin";
-        private const string Password = "admin";
-
-        // Otherwise, if you want to use OAuth2 instead of username and password, set these values appropriately:
-        private const bool UseOAuth2 = false;
-        private const string OAuth2_client_secrets_path = @"C:\temp\client_secrets.json";
-        private const string OAuth2_stored_credentials_path = @"C:\temp\stored_credentials.json";
+        private const string AccessToken = "";
 
         public void Run()
         {
@@ -175,19 +167,13 @@ namespace GettingStarted
 
             query.OnSuccess = assets =>
             {
-                assets.ForEach(asset =>
-                    selectTerms.ForEach(fieldName =>
-                        Console.WriteLine(fieldName + ": " + asset.GetValueByName(fieldName))
-                    )
-                );
-                // Above is the same thing as:
-                //foreach (AssetClassBase asset in assets)
-                //{
-                //    foreach (var fieldName in selectTerms)
-                //    {
-                //        Console.WriteLine(fieldName + ": " + asset.GetValueByName(fieldName));
-                //    }
-                //}
+                foreach (AssetClassBase asset in assets)
+                {
+                    foreach (var fieldName in selectTerms)
+                    {
+                        Console.WriteLine(fieldName + ": " + asset.GetValueByName(fieldName));
+                    }
+                }
             };
             query.OnEmptyResults = () => Console.WriteLine("No results found...");
             query.OnError = PrintError;
@@ -332,7 +318,7 @@ namespace GettingStarted
                 Console.WriteLine(nextMessage);
             }
             Console.WriteLine();
-            if (pauseBeforeContinue)
+            if (pauseBeforeContinue && !Console.IsInputRedirected)
             {
                 Console.ReadKey();
             }
@@ -380,15 +366,14 @@ namespace GettingStarted
                 if (newLine != terminationPattern)
                 {
                     var items = parseLine(newLine);
-                    items.ForEach(part =>
+                    foreach (var part in items)
+                    {
+                        var item = converter(part);
+                        if (item != null)
                         {
-                            var item = converter(part);
-                            if (item != null)
-                            {
-                                results.Add(item);
-                            }
+                            results.Add(item);
                         }
-                    );
+                    }
                 }
             }
             return results;
@@ -424,36 +409,19 @@ namespace GettingStarted
 
         public static void Main(string[] args)
         {
-            var clientType = ClientType.Standard;
-            if (UseOAuth2 || (args.Length > 0 && args[0].Equals("oauth2", StringComparison.OrdinalIgnoreCase)))
-            {
-                clientType = ClientType.OAuth2;
-            }
-            var program = new Program(clientType);
+            var baseUrl = Environment.GetEnvironmentVariable("V1_URL") ?? BaseUrl;
+            var accessToken = Environment.GetEnvironmentVariable("V1_ACCESS_TOKEN") ?? AccessToken;
+            var program = new Program(baseUrl, accessToken);
             program.Run();
         }
 
         private readonly IServices _services;
         private readonly IMetaModel _metaModel;
 
-        public enum ClientType
+        public Program(string baseUrl, string accessToken)
         {
-            Standard,
-            OAuth2
-        }
-
-        public Program(ClientType clientType)
-        {
-			var servicesFactory = new V1ServicesFactory();
-            if (clientType == ClientType.Standard)
-            {
-                _services = servicesFactory.CreateServices(BaseUrl, UserName, Password);
-            }
-            else if (clientType == ClientType.OAuth2)
-            {
-                _services = servicesFactory.CreateServices(BaseUrl, 
-                    new OAuth2Client.Storage.JsonFileStorage(OAuth2_client_secrets_path, OAuth2_stored_credentials_path));
-            }
+            var servicesFactory = new V1ServicesFactory();
+            _services = servicesFactory.CreateServices(baseUrl, accessToken);
             _metaModel = servicesFactory.GetMetaModel();
 
             ServicesProvider.Services = _services;

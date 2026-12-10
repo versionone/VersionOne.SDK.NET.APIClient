@@ -73,6 +73,17 @@ Username and password, and everything the obsolete `EnvironmentContext` API read
     dotnet test APIClient.LegacyIntegrationTests -f net11.0
     dotnet test APIClient.DocumentationTests -f net11.0
 
+## How to run the examples
+
+`Examples` runs every example in turn and `Example/GettingStarted` walks through querying and updating with the SDK.
+Both create or change data, take the instance and access token from `V1_URL` and `V1_ACCESS_TOKEN`, and run on
+.NET 11 or .NET Framework 4.7.1:
+
+    dotnet run --project Examples -f net11.0
+    dotnet run --project Example/GettingStarted/src -f net11.0
+
+Some examples expect data from the instance they were written against (such as `Scope:1015`) and fail elsewhere.
+
 ## Getting Help
 While we strive to make the SDK as easy to use as possible, you may still occasionally need some help, and there are a few different ways you can get it:  
 
