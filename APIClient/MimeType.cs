@@ -3,6 +3,7 @@ using System.Collections;
 using System.Configuration;
 using System.IO;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Xml;
 using Microsoft.Win32;
 
@@ -18,8 +19,12 @@ namespace VersionOne.SDK.APIClient
         static MimeType()
         {
             _extensionMimetypes = new Hashtable(StringComparer.InvariantCultureIgnoreCase);
-            FillMapFromMimeTypeCatalog(_extensionMimetypes);
-            FillMapFromExtensionsCatalog(_extensionMimetypes);
+            // The registry catalogs exist only on Windows; elsewhere the embedded list and app config apply.
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                FillMapFromMimeTypeCatalog(_extensionMimetypes);
+                FillMapFromExtensionsCatalog(_extensionMimetypes);
+            }
             _extensionMimetypes = LoadEmbeddedConfig(_extensionMimetypes);
             OverrideMapFromAppConfig(_extensionMimetypes);
         }
@@ -47,6 +52,9 @@ namespace VersionOne.SDK.APIClient
         /// <summary>
         /// There is a catalog of MIME types found in the registry at HKCR\Mime\Database\Content Type.
         /// </summary>
+#if NET
+        [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+#endif
         private static void FillMapFromMimeTypeCatalog(IDictionary map)
         {
             using (RegistryKey topKey = Registry.ClassesRoot.OpenSubKey(@"Mime\Database\Content Type"))
@@ -73,6 +81,9 @@ namespace VersionOne.SDK.APIClient
         /// <summary>
         /// HKCR lists known extensions, many of which have a corresponding MIME type.
         /// </summary>
+#if NET
+        [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+#endif
         private static void FillMapFromExtensionsCatalog(IDictionary map)
         {
             foreach (string extension in Registry.ClassesRoot.GetSubKeyNames())

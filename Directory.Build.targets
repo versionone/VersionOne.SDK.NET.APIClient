@@ -1,0 +1,9 @@
+<Project>
+
+  <!-- The .NET test host reads its own config file, not the test assembly's: give it the test project's App.config. -->
+  <Target Name="CopyAppConfigForTestHost" AfterTargets="Build"
+          Condition="'$(IsTestProject)' == 'true' and '$(TargetFrameworkIdentifier)' == '.NETCoreApp' and Exists('App.config')">
+    <Copy SourceFiles="App.config" DestinationFiles="$(OutDir)testhost.dll.config" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

@@ -4,8 +4,9 @@ using System.Reflection;
 
 public class Program
 {
-	string instanceUrl = "https://www16.v1host.com/api-examples";
-	string accessToken = "1.bndNO51GiliELZu1bbQdq3omgRI=";
+	// The V1_URL and V1_ACCESS_TOKEN environment variables override these.
+	string instanceUrl = Environment.GetEnvironmentVariable("V1_URL") ?? "https://www16.v1host.com/api-examples";
+	string accessToken = Environment.GetEnvironmentVariable("V1_ACCESS_TOKEN") ?? "1.bndNO51GiliELZu1bbQdq3omgRI=";
 
 	public void Execute()
 	{
@@ -28,6 +29,7 @@ public class Program
 			run.Invoke(example, null);
 		}
 
+		if (Console.IsInputRedirected) return;
 		Console.WriteLine("Press any key to exit...");
 		Console.ReadKey();
 	}

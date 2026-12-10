@@ -5,17 +5,18 @@ using System.Linq;
 using System.Net;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Newtonsoft.Json.Linq;
+using VersionOne.SDK.MSTestExtensions;
 
 namespace VersionOne.SDK.APIClient.IntegrationTests
 {
 	[TestClass]
 	public class IntegrationTests
 	{
-		private readonly string _v1InstanceUrl = ConfigurationManager.AppSettings.Get("V1Url");
+		private readonly string _v1InstanceUrl = TestSettings.V1Url;
 		private readonly bool _useOAuthEndpoints = bool.Parse(ConfigurationManager.AppSettings.Get("UseOAuthEndpoints"));
-		private readonly string _v1AccessToken = ConfigurationManager.AppSettings.Get("V1AccessToken");
-		private readonly string _v1Username = ConfigurationManager.AppSettings.Get("V1UserName");
-		private readonly string _v1Password = ConfigurationManager.AppSettings.Get("V1Password");
+		private readonly string _v1AccessToken = TestSettings.V1AccessToken;
+		private readonly string _v1Username = TestSettings.V1UserName;
+		private readonly string _v1Password = TestSettings.V1Password;
 
 		#region Connection
 

@@ -102,7 +102,8 @@ namespace VersionOne.SDK.APIClient.Tests.ServicesTests
 			}
 			catch (ArgumentNullException ex)
 			{
-				Assert.AreEqual("Cannot coerce a NULL value to a Guid\r\nParameter name: value", ex.Message);
+				Assert.AreEqual("value", ex.ParamName);
+				Assert.AreEqual(new ArgumentNullException("value", "Cannot coerce a NULL value to a Guid").Message, ex.Message);
 				return;
 			}
 

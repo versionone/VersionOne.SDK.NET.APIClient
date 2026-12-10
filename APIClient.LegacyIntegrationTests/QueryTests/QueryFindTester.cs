@@ -1,5 +1,5 @@
-﻿using System.Configuration;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using VersionOne.SDK.MSTestExtensions;
 
 namespace VersionOne.SDK.APIClient.IntegrationTests.QueryTests
 {
@@ -12,10 +12,10 @@ namespace VersionOne.SDK.APIClient.IntegrationTests.QueryTests
         [TestInitialize]
         public void TestFixtureSetup()
         {
-            string username = ConfigurationManager.AppSettings["V1UserName"];
-            string password = ConfigurationManager.AppSettings["V1Password"];
-            string metaUrl = ConfigurationManager.AppSettings["V1Url"] + "meta.v1/";
-            string dataUrl = ConfigurationManager.AppSettings["V1Url"] + "rest-1.v1/";
+            string username = TestSettings.V1UserName;
+            string password = TestSettings.V1Password;
+            string metaUrl = TestSettings.V1Url + "meta.v1/";
+            string dataUrl = TestSettings.V1Url + "rest-1.v1/";
 
             var metaConnector = new VersionOneAPIConnector(metaUrl);
             var dataConnector = new VersionOneAPIConnector(dataUrl)

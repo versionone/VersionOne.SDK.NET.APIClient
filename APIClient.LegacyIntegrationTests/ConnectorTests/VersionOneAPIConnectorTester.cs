@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Configuration;
 using System.Net;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using VersionOne.SDK.MSTestExtensions;
@@ -9,9 +8,9 @@ namespace VersionOne.SDK.APIClient.IntegrationTests.ConnectorTests
     [TestClass]
     public class VersionOneAPIConnectorTester
     {
-        private readonly string _prefix = ConfigurationManager.AppSettings["V1Url"];
-        private readonly string _username = ConfigurationManager.AppSettings["V1UserName"];
-        private readonly string _password = ConfigurationManager.AppSettings["V1Password"];
+        private readonly string _prefix = TestSettings.V1Url;
+        private readonly string _username = TestSettings.V1UserName;
+        private readonly string _password = TestSettings.V1Password;
         private const string Path = "rest-1.v1/Data/Member/20";
         private const string ProxyUserName = "";
         private const string ProxyPassword = "";
